@@ -1,0 +1,154 @@
+Commitkin App 2043789, check 151349719856, regression
+https://github.com/commitkin/demo-phpunit/pull/1/checks?check_run_id=151349719856
+Base fe05be2175ae317635661dc18e75d35d802f21dc
+PR head 8e3f6e890bb534e1c4c0efd0a3262d5c64d2cf23
+Proposed merge 6dffb016246fbf57226dfcfefcbe8f36c4a732f0 (same tree as head)
+Consumer commitkin/demo-laravel-ui d735d1259c302078a5e5a20a26d570e22b699908
+https://github.com/commitkin/demo-laravel-ui/actions/runs/49198399350
+Commitkin execution 01a2725f-31a4-7a5a-9f6a-359a7a8b5f88, runner 1.0.2
+Command vendor/bin/phpunit demo/LaravelUiSuiteTest.php
+One process check reports the child suite. Six original tests on the base.
+Complete package-to-result excerpts from Run downstream tests in order, with
+job prefixes, timestamps, trailing spaces and terminal colors removed.
+
+Base
+COMMITKIN_PACKAGE {"artifact":"3f18df96dacc892b3d58c2c9aed95bd5b7dcbd37ed1f15ebcbb94253c075235e","installed":"3f18df96dacc892b3d58c2c9aed95bd5b7dcbd37ed1f15ebcbb94253c075235e","selected_version":"13.3.0","dependencies":"f040e9b0ef540f721913fb278b48b07ea5255b3eaca3d018b0e353e9f9c8e5f2"}
+COMMITKIN_TEST_START
+| PHPUnit 13.3-dev by Sebastian Bergmann and contributors.
+|
+| Runtime:       PHP 8.5.13
+| Configuration: /work/phpunit.xml.dist
+|
+| Suite SHA256 ddae7ce272b22d09c05c9b1fa16caa4dc4f985f4c58434f7d25b3ec7989705c1
+| /usr/local/bin/php -d auto_prepend_file=demo/observe.php vendor/bin/phpunit --log-junit /tmp/laravel-ui-2e16b90634f1689e.xml tests/AuthBackend/AuthenticatesUsersTest.php
+| PHPUnit 13.3-dev by Sebastian Bergmann and contributors.
+|
+| Runtime:       PHP 8.5.13
+| Configuration: /work/phpunit.xml.dist
+|
+| ......                                                              6 / 6 (100%)
+|
+| Time: 00:00.899, Memory: 50.50 MB
+|
+| OK (6 tests, 14 assertions)
+| Child PHPUnit 13.3-dev, loaded /work/vendor/phpunit/phpunit/src/Framework/TestCase.php, SHA256 8ede52495c373292e235fb0a89c22ff5d5902dd698d93940b742f361f7496986, final maxAttempts no
+| PHPUnit tree (1146 files) SHA256 0e0af5f7f4a76f7ee40f9f8d0116a76b0c6fb29f0cb28b71aeb1ac75ee408029
+| Exit 0, child JUnit bytes 2014
+| it_can_authenticate_a_user passed
+| it_can_deauthenticate_a_user passed
+| it_can_authenticate_a_user_with_remember_as_false passed
+| it_can_authenticate_a_user_with_remember_as_true passed
+| it_cant_authenticate_a_user_with_invalid_password passed
+| it_cant_authenticate_unknown_credential passed
+| .                                                                   1 / 1 (100%)
+|
+| Time: 00:01.100, Memory: 18.00 MB
+|
+| OK (1 test, 15 assertions)
+COMMITKIN_RESULTS {"passed":1,"failures":[]}
+
+Candidate
+COMMITKIN_PACKAGE {"artifact":"61ab297da53463fcabaf56f7af2048f79ec99883759d0a290e09072d4b5f8631","installed":"61ab297da53463fcabaf56f7af2048f79ec99883759d0a290e09072d4b5f8631","selected_version":"13.3.0","dependencies":"f040e9b0ef540f721913fb278b48b07ea5255b3eaca3d018b0e353e9f9c8e5f2"}
+COMMITKIN_TEST_START
+| PHPUnit 13.3-dev by Sebastian Bergmann and contributors.
+|
+| Runtime:       PHP 8.5.13
+| Configuration: /work/phpunit.xml.dist
+|
+| Suite SHA256 ddae7ce272b22d09c05c9b1fa16caa4dc4f985f4c58434f7d25b3ec7989705c1
+| /usr/local/bin/php -d auto_prepend_file=demo/observe.php vendor/bin/phpunit --log-junit /tmp/laravel-ui-45c6d9384e8cf350.xml tests/AuthBackend/AuthenticatesUsersTest.php
+|
+| Fatal error: Cannot override final method PHPUnit\Framework\TestCase::maxAttempts() in /work/auth-backend/ThrottlesLogins.php on line 110
+| Stack trace:
+| #0 /work/vendor/phpunit/phpunit/src/Runner/TestSuiteLoader.php(122): require_once()
+| #1 /work/vendor/phpunit/phpunit/src/Runner/TestSuiteLoader.php(55): PHPUnit\Runner\TestSuiteLoader->loadSuiteClassFile('/work/tests/Aut...')
+| #2 /work/vendor/phpunit/phpunit/src/TextUI/Configuration/TestSuiteBuilder.php(172): PHPUnit\Runner\TestSuiteLoader->load('/work/tests/Aut...')
+| #3 /work/vendor/phpunit/phpunit/src/TextUI/Configuration/TestSuiteBuilder.php(103): PHPUnit\TextUI\Configuration\TestSuiteBuilder->testSuiteFromPath('/work/tests/Aut...', Array, 1, 1)
+| #4 /work/vendor/phpunit/phpunit/src/TextUI/Application.php(431): PHPUnit\TextUI\Configuration\TestSuiteBuilder->build(Object(PHPUnit\TextUI\Configuration\Configuration))
+| #5 /work/vendor/phpunit/phpunit/src/TextUI/Application.php(215): PHPUnit\TextUI\Application->buildTestSuite(Object(PHPUnit\TextUI\Configuration\Configuration))
+| #6 /work/vendor/phpunit/phpunit/phpunit(104): PHPUnit\TextUI\Application->run(Array)
+| #7 /work/vendor/bin/phpunit(122): include('/work/vendor/ph...')
+| #8 {main}
+| Child PHPUnit 13.3-dev, loaded /work/vendor/phpunit/phpunit/src/Framework/TestCase.php, SHA256 d2b9189cd6e71843f3ccbf333aec1e8099c67f5b47003565e35f5bb354237494, final maxAttempts yes
+| PHPUnit tree (1156 files) SHA256 06dcf1e1bd6ddf682217c612e717da9edbf7f1a89ea3b3b92c20ea2a094a1c68
+| Exit 255, child JUnit bytes 0
+| F                                                                   1 / 1 (100%)
+|
+| Time: 00:00.192, Memory: 20.00 MB
+|
+| There was 1 failure:
+|
+| 1) LaravelUiSuiteTest::testAuthenticatesUsersSuite
+| Fatal error: Cannot override final method PHPUnit\Framework\TestCase::maxAttempts() in /work/auth-backend/ThrottlesLogins.php on line 110
+| Stack trace:
+| #0 /work/vendor/phpunit/phpunit/src/Runner/TestSuiteLoader.php(122): require_once()
+| #1 /work/vendor/phpunit/phpunit/src/Runner/TestSuiteLoader.php(55): PHPUnit\Runner\TestSuiteLoader->loadSuiteClassFile('/work/tests/Aut...')
+| #2 /work/vendor/phpunit/phpunit/src/TextUI/Configuration/TestSuiteBuilder.php(172): PHPUnit\Runner\TestSuiteLoader->load('/work/tests/Aut...')
+| #3 /work/vendor/phpunit/phpunit/src/TextUI/Configuration/TestSuiteBuilder.php(103): PHPUnit\TextUI\Configuration\TestSuiteBuilder->testSuiteFromPath('/work/tests/Aut...', Array, 1, 1)
+| #4 /work/vendor/phpunit/phpunit/src/TextUI/Application.php(431): PHPUnit\TextUI\Configuration\TestSuiteBuilder->build(Object(PHPUnit\TextUI\Configuration\Configuration))
+| #5 /work/vendor/phpunit/phpunit/src/TextUI/Application.php(215): PHPUnit\TextUI\Application->buildTestSuite(Object(PHPUnit\TextUI\Configuration\Configuration))
+| #6 /work/vendor/phpunit/phpunit/phpunit(104): PHPUnit\TextUI\Application->run(Array)
+| #7 /work/vendor/bin/phpunit(122): include('/work/vendor/ph...')
+| #8 {main}
+| Child PHPUnit 13.3-dev, loaded /work/vendor/phpunit/phpunit/src/Framework/TestCase.php, SHA256 d2b9189cd6e71843f3ccbf333aec1e8099c67f5b47003565e35f5bb354237494, final maxAttempts yes
+| PHPUnit tree (1156 files) SHA256 06dcf1e1bd6ddf682217c612e717da9edbf7f1a89ea3b3b92c20ea2a094a1c68
+| Failed asserting that 255 is identical to 0.
+|
+| /work/demo/LaravelUiSuiteTest.php:20
+|
+| FAILURES!
+| Tests: 1, Assertions: 1, Failures: 1.
+COMMITKIN_RESULTS {"passed":0,"failures":["LaravelUiSuiteTest::testAuthenticatesUsersSuite LaravelUiSuiteTest::testAuthenticatesUsersSuite\nFatal error: Cannot override final method PHPUnit\\Framework\\TestCase::maxAttempts() in \/work\/auth-backend\/ThrottlesLogins.php on line 110\nStack trace:\n#0 \/work\/vendor\/phpunit\/phpunit\/src\/Runner\/TestSuiteLoader.php(122): require_once()\n#1 \/work\/vendor\/phpunit\/phpunit\/src\/Runner\/TestSuiteLoader.php(55): PHPUnit\\Runner\\TestSuiteLoader->loadSuiteClassFile('\/work\/tests\/Aut...')\n#2 \/work\/vendor\/phpunit\/phpunit\/src\/TextUI\/Configuration\/TestSuiteBuilder.php(172): PHPUnit\\Runner\\TestSuiteLoader->load('\/work\/tests\/Aut...')\n#3 \/work\/vendor\/phpunit\/phpunit\/src\/TextUI\/Configuration\/TestSuiteBuilder.php(103): PHPUnit\\TextUI\\Configuration\\TestSuiteBuilder->testSuiteFromPath('\/work\/tests\/Aut...', Array, 1, 1)\n#4 \/work\/vendor\/phpunit\/phpunit\/src\/TextUI\/Application.php(431): PHPUnit\\TextUI\\Configuration\\TestSuiteBuilder->build(Object(PHPUnit\\TextUI\\Configuration\\Configuration))\n#5 \/work\/vendor\/phpunit\/phpunit\/src\/TextUI\/Application.php(215): PHPUnit\\TextUI\\Application->buildTestSuite(Object(PHPUnit\\TextUI\\Configuration\\Configuration))\n#6 \/work\/vendor\/phpunit\/phpunit\/phpunit(104): PHPUnit\\TextUI\\Application->run(Array)\n#7 \/work\/vendor\/bin\/phpunit(122): include('\/work\/vendor\/ph...')\n#8 {main}\nChild PHPUnit 13.3-dev, loaded \/work\/vendor\/phpunit\/phpunit\/src\/Framework\/TestCase.php, SHA256 d2b9189cd6e71843f3ccbf333aec1e8099c67f5b47003565e35f5bb354237494, final maxAttempts yes\nPHPUnit tree (1156 files) SHA256 06dcf1e1bd6ddf682217c612e717da9edbf7f1a89ea3b3b92c20ea2a094a1c68\nFailed asserting that 255 is identical to 0.\n\n\/work\/demo\/LaravelUiSuiteTest.php:20"]}
+
+Retry
+COMMITKIN_PACKAGE {"artifact":"61ab297da53463fcabaf56f7af2048f79ec99883759d0a290e09072d4b5f8631","installed":"61ab297da53463fcabaf56f7af2048f79ec99883759d0a290e09072d4b5f8631","selected_version":"13.3.0","dependencies":"f040e9b0ef540f721913fb278b48b07ea5255b3eaca3d018b0e353e9f9c8e5f2"}
+COMMITKIN_TEST_START
+| PHPUnit 13.3-dev by Sebastian Bergmann and contributors.
+|
+| Runtime:       PHP 8.5.13
+| Configuration: /work/phpunit.xml.dist
+|
+| Suite SHA256 ddae7ce272b22d09c05c9b1fa16caa4dc4f985f4c58434f7d25b3ec7989705c1
+| /usr/local/bin/php -d auto_prepend_file=demo/observe.php vendor/bin/phpunit --log-junit /tmp/laravel-ui-9036ecfd1c4c047d.xml tests/AuthBackend/AuthenticatesUsersTest.php
+|
+| Fatal error: Cannot override final method PHPUnit\Framework\TestCase::maxAttempts() in /work/auth-backend/ThrottlesLogins.php on line 110
+| Stack trace:
+| #0 /work/vendor/phpunit/phpunit/src/Runner/TestSuiteLoader.php(122): require_once()
+| #1 /work/vendor/phpunit/phpunit/src/Runner/TestSuiteLoader.php(55): PHPUnit\Runner\TestSuiteLoader->loadSuiteClassFile('/work/tests/Aut...')
+| #2 /work/vendor/phpunit/phpunit/src/TextUI/Configuration/TestSuiteBuilder.php(172): PHPUnit\Runner\TestSuiteLoader->load('/work/tests/Aut...')
+| #3 /work/vendor/phpunit/phpunit/src/TextUI/Configuration/TestSuiteBuilder.php(103): PHPUnit\TextUI\Configuration\TestSuiteBuilder->testSuiteFromPath('/work/tests/Aut...', Array, 1, 1)
+| #4 /work/vendor/phpunit/phpunit/src/TextUI/Application.php(431): PHPUnit\TextUI\Configuration\TestSuiteBuilder->build(Object(PHPUnit\TextUI\Configuration\Configuration))
+| #5 /work/vendor/phpunit/phpunit/src/TextUI/Application.php(215): PHPUnit\TextUI\Application->buildTestSuite(Object(PHPUnit\TextUI\Configuration\Configuration))
+| #6 /work/vendor/phpunit/phpunit/phpunit(104): PHPUnit\TextUI\Application->run(Array)
+| #7 /work/vendor/bin/phpunit(122): include('/work/vendor/ph...')
+| #8 {main}
+| Child PHPUnit 13.3-dev, loaded /work/vendor/phpunit/phpunit/src/Framework/TestCase.php, SHA256 d2b9189cd6e71843f3ccbf333aec1e8099c67f5b47003565e35f5bb354237494, final maxAttempts yes
+| PHPUnit tree (1156 files) SHA256 06dcf1e1bd6ddf682217c612e717da9edbf7f1a89ea3b3b92c20ea2a094a1c68
+| Exit 255, child JUnit bytes 0
+| F                                                                   1 / 1 (100%)
+|
+| Time: 00:00.193, Memory: 20.00 MB
+|
+| There was 1 failure:
+|
+| 1) LaravelUiSuiteTest::testAuthenticatesUsersSuite
+| Fatal error: Cannot override final method PHPUnit\Framework\TestCase::maxAttempts() in /work/auth-backend/ThrottlesLogins.php on line 110
+| Stack trace:
+| #0 /work/vendor/phpunit/phpunit/src/Runner/TestSuiteLoader.php(122): require_once()
+| #1 /work/vendor/phpunit/phpunit/src/Runner/TestSuiteLoader.php(55): PHPUnit\Runner\TestSuiteLoader->loadSuiteClassFile('/work/tests/Aut...')
+| #2 /work/vendor/phpunit/phpunit/src/TextUI/Configuration/TestSuiteBuilder.php(172): PHPUnit\Runner\TestSuiteLoader->load('/work/tests/Aut...')
+| #3 /work/vendor/phpunit/phpunit/src/TextUI/Configuration/TestSuiteBuilder.php(103): PHPUnit\TextUI\Configuration\TestSuiteBuilder->testSuiteFromPath('/work/tests/Aut...', Array, 1, 1)
+| #4 /work/vendor/phpunit/phpunit/src/TextUI/Application.php(431): PHPUnit\TextUI\Configuration\TestSuiteBuilder->build(Object(PHPUnit\TextUI\Configuration\Configuration))
+| #5 /work/vendor/phpunit/phpunit/src/TextUI/Application.php(215): PHPUnit\TextUI\Application->buildTestSuite(Object(PHPUnit\TextUI\Configuration\Configuration))
+| #6 /work/vendor/phpunit/phpunit/phpunit(104): PHPUnit\TextUI\Application->run(Array)
+| #7 /work/vendor/bin/phpunit(122): include('/work/vendor/ph...')
+| #8 {main}
+| Child PHPUnit 13.3-dev, loaded /work/vendor/phpunit/phpunit/src/Framework/TestCase.php, SHA256 d2b9189cd6e71843f3ccbf333aec1e8099c67f5b47003565e35f5bb354237494, final maxAttempts yes
+| PHPUnit tree (1156 files) SHA256 06dcf1e1bd6ddf682217c612e717da9edbf7f1a89ea3b3b92c20ea2a094a1c68
+| Failed asserting that 255 is identical to 0.
+|
+| /work/demo/LaravelUiSuiteTest.php:20
+|
+| FAILURES!
+| Tests: 1, Assertions: 1, Failures: 1.
+COMMITKIN_RESULTS {"passed":0,"failures":["LaravelUiSuiteTest::testAuthenticatesUsersSuite LaravelUiSuiteTest::testAuthenticatesUsersSuite\nFatal error: Cannot override final method PHPUnit\\Framework\\TestCase::maxAttempts() in \/work\/auth-backend\/ThrottlesLogins.php on line 110\nStack trace:\n#0 \/work\/vendor\/phpunit\/phpunit\/src\/Runner\/TestSuiteLoader.php(122): require_once()\n#1 \/work\/vendor\/phpunit\/phpunit\/src\/Runner\/TestSuiteLoader.php(55): PHPUnit\\Runner\\TestSuiteLoader->loadSuiteClassFile('\/work\/tests\/Aut...')\n#2 \/work\/vendor\/phpunit\/phpunit\/src\/TextUI\/Configuration\/TestSuiteBuilder.php(172): PHPUnit\\Runner\\TestSuiteLoader->load('\/work\/tests\/Aut...')\n#3 \/work\/vendor\/phpunit\/phpunit\/src\/TextUI\/Configuration\/TestSuiteBuilder.php(103): PHPUnit\\TextUI\\Configuration\\TestSuiteBuilder->testSuiteFromPath('\/work\/tests\/Aut...', Array, 1, 1)\n#4 \/work\/vendor\/phpunit\/phpunit\/src\/TextUI\/Application.php(431): PHPUnit\\TextUI\\Configuration\\TestSuiteBuilder->build(Object(PHPUnit\\TextUI\\Configuration\\Configuration))\n#5 \/work\/vendor\/phpunit\/phpunit\/src\/TextUI\/Application.php(215): PHPUnit\\TextUI\\Application->buildTestSuite(Object(PHPUnit\\TextUI\\Configuration\\Configuration))\n#6 \/work\/vendor\/phpunit\/phpunit\/phpunit(104): PHPUnit\\TextUI\\Application->run(Array)\n#7 \/work\/vendor\/bin\/phpunit(122): include('\/work\/vendor\/ph...')\n#8 {main}\nChild PHPUnit 13.3-dev, loaded \/work\/vendor\/phpunit\/phpunit\/src\/Framework\/TestCase.php, SHA256 d2b9189cd6e71843f3ccbf333aec1e8099c67f5b47003565e35f5bb354237494, final maxAttempts yes\nPHPUnit tree (1156 files) SHA256 06dcf1e1bd6ddf682217c612e717da9edbf7f1a89ea3b3b92c20ea2a094a1c68\nFailed asserting that 255 is identical to 0.\n\n\/work\/demo\/LaravelUiSuiteTest.php:20"]}
